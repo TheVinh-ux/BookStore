@@ -95,3 +95,4 @@ C:\Users\LENOVO\OneDrive\Tài liệu\LaptrinhWeb\BookStore\obj\Debug\net10.0\r
 C:\Users\LENOVO\OneDrive\Tài liệu\LaptrinhWeb\BookStore\obj\Debug\net10.0\BookStore.pdb
 C:\Users\LENOVO\OneDrive\Tài liệu\LaptrinhWeb\BookStore\obj\Debug\net10.0\BookStore.genruntimeconfig.cache
 C:\Users\LENOVO\OneDrive\Tài liệu\LaptrinhWeb\BookStore\obj\Debug\net10.0\ref\BookStore.dll
+C:\Users\LENOVO\OneDrive\Tài liệu\LaptrinhWeb\BookStore\obj\Debug\net10.0\BookStore.sourcelink.json
