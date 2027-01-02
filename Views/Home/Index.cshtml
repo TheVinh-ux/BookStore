@@ -7,22 +7,28 @@
     ("SQL Server thực hành", "Lê Chi", 135000),
     ("Thiết kế web", "Phạm Dũng", 99000)
   };
+  string[] colors = { "#7A1F5C", "#1FA38A", "#2F6DB5", "#F2A93B" };
+  var vi = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
 }
-<div class="py-4">
-  <h1 class="fw-bold">@ViewData["Message"]</h1>
-  <p class="text-muted">Ứng dụng ASP.NET Core MVC đầu tiên trên .NET 10</p>
-  <a class="btn btn-warning text-white fw-bold" href="#">Khám phá sách</a>
+<div class="py-3">
+  <h1 class="fw-bold display-5">@(ViewData["Message"] ?? "Xin chào ASP.NET Core!")</h1>
+  <p class="text-muted fs-5">Ứng dụng ASP.NET Core MVC đầu tiên chạy trên .NET 10</p>
+  <a class="btn text-white fw-bold px-4 py-2" style="background:#F2A93B" href="#">Khám phá sách</a>
 </div>
-<div class="row g-4">
-  @foreach (var b in books)
+
+<div class="d-flex flex-wrap gap-4 mt-2">
+  @for (int i = 0; i < books.Length; i++)
   {
-    <div class="col-12 col-sm-6 col-lg-3">
-      <div class="card h-100">
-        <div class="card-body">
-          <h5 class="card-title">@b.Title</h5>
-          <p class="card-text text-muted">@b.Author</p>
-          <p class="fw-bold">@b.Price.ToString("N0") đ</p>
-        </div>
+    var b = books[i];
+    <div class="card overflow-hidden" style="width:240px">
+      <div class="d-flex align-items-center justify-content-center text-white"
+           style="height:140px; background:@colors[i % colors.Length]">
+        <i class="fa-solid fa-book fa-3x"></i>
+      </div>
+      <div class="card-body py-2">
+        <h6 class="fw-bold mb-1">@b.Title</h6>
+        <div class="text-muted small">@b.Author</div>
+        <div class="fw-bold" style="color:#7A1F5C">@b.Price.ToString("N0", vi) đ</div>
       </div>
     </div>
   }

@@ -1,5 +1,5 @@
 # BookStore – Lab 01 ASP.NET Core MVC (.NET 10)
-Sinh viên: Nguyễn Văn An · MSSV: 2251xxxx · Lớp: ...
+Sinh viên: Nguyễn Thế Vinh · MSSV: 243630617 · Lớp: KHMT65
 
 ## Cách chạy
 - Cài .NET 10 SDK

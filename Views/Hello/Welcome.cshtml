@@ -1,13 +1,20 @@
 @{
   ViewData["Title"] = "Xin chào";
   var count = (int)ViewData["Count"]!;
+  string[] colors = { "#7A1F5C", "#1FA38A", "#F2A93B" };
 }
-<h1 class="fw-bold">Chào @ViewData["Name"]!</h1>
-<ul class="list-group mt-3" style="max-width:640px">
-  @for (int i = 1; i <= count; i++)
-  {
-    <li class="list-group-item">
-      Lần @i: Chào mừng <b>@ViewData["Name"]</b> đến với BookStore
-    </li>
-  }
-</ul>
+<div class="pt-3">
+  <h1 class="fw-bold display-5">Chào @ViewData["Name"]!</h1>
+
+  <div class="mt-4" style="max-width:640px">
+    @for (int i = 1; i <= count; i++)
+    {
+      var color = colors[(i - 1) % colors.Length];
+      <div class="border rounded-3 px-3 py-2 mb-2 fs-5"
+           style="border-left:5px solid @color !important">
+        <i class="fa-solid fa-hand me-2" style="color:@color"></i>
+        Lần @i: Chào mừng <b>@ViewData["Name"]</b> đến với BookStore
+      </div>
+    }
+  </div>
+</div>
