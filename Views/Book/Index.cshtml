@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Sách";
+    var books = ViewData["Books"] as List<Book> ?? new();
+    var vi = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
+}
+
+<div class="pt-3">
+    <h1 class="fw-bold display-5">Danh sách sách <span class="text-muted fs-4">(@books.Count cuốn)</span></h1>
+
+    <div class="table-responsive mt-4">
+        <table class="table table-striped align-middle fs-4" style="--bs-table-striped-bg:#FBF5F8">
+            <thead>
+                <tr style="--bs-table-bg:#7A1F5C; --bs-table-color:#fff">
+                    <th class="px-3 py-3" style="width:12%">Mã</th>
+                    <th class="px-3 py-3" style="width:42%">Tên sách</th>
+                    <th class="px-3 py-3" style="width:31%">Tác giả</th>
+                    <th class="px-3 py-3 text-end" style="width:15%">Giá</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var b in books)
+                {
+                    <tr>
+                        <td class="px-3 py-3">@b.Id</td>
+                        <td class="px-3 py-3 fw-bold">@b.Title</td>
+                        <td class="px-3 py-3">@b.Author</td>
+                        <td class="px-3 py-3 text-end text-nowrap fw-bold" style="color:#7A1F5C">@b.Price.ToString("N0", vi) đ</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <p class="text-muted fs-4">
+        Tổng giá trị:
+        <b style="color:#7A1F5C">@books.Sum(b => b.Price).ToString("N0", vi) đ</b>
+    </p>
+</div>
