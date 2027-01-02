@@ -1,31 +1,54 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@{
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string name) => current == name ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - BookStore</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/BookStore.styles.css" asp-append-version="true" />
+    <style>
+        .bs-nav { background: #7A1F5C; }
+        .bs-nav a.navbar-brand, .bs-nav a.nav-link { color: #fff; }
+        .bs-nav a.nav-link.active { font-weight: 600; border-bottom: 2px solid #F2A93B; }
+    </style>
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-dark mb-3"style="background:#7A1F5C">
+        <nav class="navbar navbar-expand-sm navbar-dark bs-nav mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand fw-bold"asp-controller="Home" asp-action="Index">BookStore</a>
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Home"asp-action="Index">Trang chủ</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Hello" asp-action="Welcome"asp-route-name="An" asp-route-count="3">Xin chào</a>
-                        </li>
-                    </ul>
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-book-open me-1"></i> BookStore
+                </a>
+                <ul class="navbar-nav flex-row flex-wrap column-gap-3 flex-grow-1">
+                    <li class="nav-item">
+                        <a class="nav-link @Active("Home")" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Sách</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @Active("About")" asp-controller="About" asp-action="Index">Giới thiệu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @Active("Hello")" asp-controller="Hello" asp-action="Welcome"
+                           asp-route-name="An" asp-route-count="3">Xin chào</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Máy tính</a>
+                    </li>
+                </ul>
+                <i class="fa-solid fa-cart-shopping text-white me-2"></i>
             </div>
         </nav>
     </header>
-    <div class="container">
+    <div class="container-fluid px-4">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
